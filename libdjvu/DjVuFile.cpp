@@ -1340,11 +1340,16 @@ DjVuFile::start_decode(void)
       decode_life_saver=this;
       
       decode_thread=new GThread();
-      decode_thread->create(static_decode_func, this);
+      // Otherwise DECODING stays set forever and waiters hang
+      if (decode_thread->create(static_decode_func, this) != 0)
+        G_THROW("DjVuFile: cannot create decoding thread");
     }
   }
   G_CATCH_ALL
   {
+    // No decoding thread will release the life saver
+    GP<DjVuFile> life_saver=this;
+    decode_life_saver=0;
     flags&=~DECODING;
     flags|=DECODE_FAILED;
     flags.leave();

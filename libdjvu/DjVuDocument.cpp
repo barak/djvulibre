@@ -205,7 +205,15 @@ DjVuDocument::start_init(
 
    init_thread_flags=STARTED;
    init_life_saver=this;
-   init_thr.create(static_init_thread, this);
+   if (init_thr.create(static_init_thread, this) != 0)
+     {
+       // Otherwise wait_for_complete_init() would hang
+       GP<DjVuDocument> life_saver=this;
+       init_life_saver=0;
+       flags |= DOC_INIT_FAILED;
+       init_thread_flags |= FINISHED;
+       G_THROW("DjVuDocument: cannot create initialization thread");
+     }
 }
 
 DjVuDocument::~DjVuDocument(void)
