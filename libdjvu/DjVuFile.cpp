@@ -97,6 +97,11 @@ namespace DJVU {
 
 static GP<GPixmap> (*djvu_decode_codec)(ByteStream &bs)=0;
 
+#if HAVE_GCCTLS
+// Nesting depth of INCL chunk processing in this thread
+static __thread int incl_depth=0;
+#endif
+
 class ProgressByteStream : public ByteStream
 {
 public:
@@ -596,7 +601,27 @@ DjVuFile::process_incl_chunk(ByteStream & str, int file_num)
     GP<DjVuFile> file;
     G_TRY
     {
+#if HAVE_GCCTLS
+      // Included files are created, and process their own INCL chunks,
+      // before they can be found by name.  A cycle of INCL chunks would
+      // thus recurse until the stack overflows.
+      if (incl_depth >= 32)
+        G_THROW("DjVuFile: INCL chunks nested too deeply (corrupted file?)");
+      incl_depth++;
+      G_TRY
+      {
+        file=pcaster->id_to_file(this, incl_str);
+      }
+      G_CATCH_ALL
+      {
+        incl_depth--;
+        G_RETHROW;
+      }
+      G_ENDCATCH;
+      incl_depth--;
+#else
       file=pcaster->id_to_file(this, incl_str);
+#endif
     }
     G_CATCH(ex)
     {
