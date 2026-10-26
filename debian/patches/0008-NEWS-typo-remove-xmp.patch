@@ -5,8 +5,19 @@ Subject: Fix typo in NEWS: remove-smp -> remove-xmp
 Bug-Debian: https://bugs.debian.org/793206
 Forwarded: no
 ---
+ NEWS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/NEWS b/NEWS
+index 878f41a..e78e951 100644
 --- a/NEWS
 +++ b/NEWS
-@@ -70 +70 @@
+@@ -67,7 +67,7 @@ NEW IN VERSION 3.5.24
+ - Added option "-u" in djvused.
+ - Added option "-o djvufile" in djvuxmlparser.
+ - Added support for <CHARACTER> tag in djvuxmlparser.
 -- Added print-xmp, set-xmp, remove-smp in djvused.
 +- Added print-xmp, set-xmp, remove-xmp in djvused.
+ 
+ 
+ NEW IN VERSION 3.5.23

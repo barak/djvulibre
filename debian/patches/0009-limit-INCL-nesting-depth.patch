@@ -20,9 +20,14 @@ nest INCL chunks only a couple of levels deep.
 
 Forwarded: no
 ---
+ libdjvu/DjVuFile.cpp | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/libdjvu/DjVuFile.cpp b/libdjvu/DjVuFile.cpp
+index f4eb86d..0718dd2 100644
 --- a/libdjvu/DjVuFile.cpp
 +++ b/libdjvu/DjVuFile.cpp
-@@ -97,6 +97,11 @@
+@@ -97,6 +97,11 @@ namespace DJVU {
  
  static GP<GPixmap> (*djvu_decode_codec)(ByteStream &bs)=0;
  
@@ -34,7 +39,7 @@ Forwarded: no
  class ProgressByteStream : public ByteStream
  {
  public:
-@@ -596,7 +601,27 @@
+@@ -596,7 +601,27 @@ DjVuFile::process_incl_chunk(ByteStream & str, int file_num)
      GP<DjVuFile> file;
      G_TRY
      {
