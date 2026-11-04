@@ -784,8 +784,8 @@ IW44Image::Map::image(int subsample, const GRect &rect,
   work.xmax = ((needed[0].xmax-1) & ~(boxsize-1) ) + boxsize;
   work.ymax = ((needed[0].ymax-1) & ~(boxsize-1) ) + boxsize;
   // -- allocate work buffer
-  int dataw = work.xmax - work.xmin;     // Note: cannot use inline width() or height()
-  int datah = work.ymax - work.ymin;     // because Intel C++ compiler optimizes it wrong !
+  uint64_t dataw = work.xmax - work.xmin;     // Note: cannot use inline width() or height()
+  uint64_t datah = work.ymax - work.ymin;     // because Intel C++ compiler optimizes it wrong !
   short *data;
   GPBuffer<short> gdata(data,dataw*datah);
   // Fill working rectangle
