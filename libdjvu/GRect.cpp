@@ -67,6 +67,7 @@
 #include "GRect.h"
 #include "GException.h"
 
+#include <stdint.h>
 
 #ifdef HAVE_NAMESPACES
 namespace DJVU {
@@ -248,13 +249,6 @@ GRectMapper::GRatio::GRatio(int p, int q)
   q /= gcd;
 }
 
-
-#ifdef HAVE_LONG_LONG_INT
-#define llint_t long long int
-#else
-#define llint_t long int
-#endif
-
 inline int 
 operator*(int n, GRectMapper::GRatio r )
 { 
@@ -262,7 +256,7 @@ operator*(int n, GRectMapper::GRatio r )
      rational numbers because it must be exact.  Some lizard changed
      it to double and this is wrong.  I suspect they did so because
      they encountered overflow issues.  Let's use long long ints. */
-  llint_t x = (llint_t) n * (llint_t) r.p;
+  uint64_t x = (uint64_t) n * (uint64_t) r.p;
   if (x >= 0)
     return   ((r.q/2 + x) / r.q);
   else
@@ -273,7 +267,7 @@ inline int
 operator/(int n, GRectMapper::GRatio r )
 { 
   /* [LB] -- See comment in operator*() above. */
-  llint_t x = (llint_t) n * (llint_t) r.q;
+  uint64_t x = (uint64_t) n * (uint64_t) r.q;
   if (x >= 0)
     return   ((r.p/2 + x) / r.p);
   else

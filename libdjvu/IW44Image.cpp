@@ -78,6 +78,7 @@
 
 #include <stddef.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <math.h>
 #include "MMX.h"
@@ -595,7 +596,8 @@ IW44Image::Map::Map(int w, int h)
 {
   bw = (w+0x20-1) & ~0x1f;
   bh = (h+0x20-1) & ~0x1f;
-  nb = (unsigned int)(bw*bh) / (32 * 32);
+  uint64_t np = (uint64_t)bw * (uint64_t)bh;
+  nb = np / (32 * 32);
   blocks = new IW44Image::Block[nb];
   top = IWALLOCSIZE;
 }
@@ -782,8 +784,8 @@ IW44Image::Map::image(int subsample, const GRect &rect,
   work.xmax = ((needed[0].xmax-1) & ~(boxsize-1) ) + boxsize;
   work.ymax = ((needed[0].ymax-1) & ~(boxsize-1) ) + boxsize;
   // -- allocate work buffer
-  int dataw = work.xmax - work.xmin;     // Note: cannot use inline width() or height()
-  int datah = work.ymax - work.ymin;     // because Intel C++ compiler optimizes it wrong !
+  uint64_t dataw = work.xmax - work.xmin;     // Note: cannot use inline width() or height()
+  uint64_t datah = work.ymax - work.ymin;     // because Intel C++ compiler optimizes it wrong !
   short *data;
   GPBuffer<short> gdata(data,dataw*datah);
   // Fill working rectangle
