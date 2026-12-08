@@ -47,6 +47,8 @@ NEW IN VERSION 3.5.26
 - General speedup thanks to lock-free smart pointers.
 - ddjvu can produce one file per page.
 - djvused can now set the default page orientation.
+- Set ddjvuapi_version to 22 (miniexp strings accept unicode escapes).
+- Set ddjvuapi_version to 23 (added miniexp_mutate).
 - Bug fixes all around.
 
 
@@ -57,6 +59,7 @@ NEW IN VERSION 3.5.25
 - Removed the unmaintained japanese man pages.
 - Added ddjvu option to skip corrupted pages.
 - Miniexp API is now reentrant.
+- Set ddjvuapi_version to 21 (reentrant miniexp input/output).
 - Bug fixes all around.
 
 
