@@ -1,3 +1,21 @@
+djvulibre (3.5.30.1-3) unstable; urgency=medium
+
+  * Track more upstream fixes which address
+    CVE-2026-145799 CVE-2026-146832 (closes: #1156715)
+  * Previously applied upstream fixes address
+    CVE-2026-145798 (closes: #1156714)
+  * Bugs already fixed upstream, verified with the reporters' test files:
+    - null pointer dereference in DJVU::filter_bv (closes: #869524)
+    - division by zero in IW44Image::Map::image (closes: #869527)
+    - djvuextract exits 64 when a chunk is missing (closes: #796750)
+  * Document in NEWS when DDJVUAPI_VERSION was bumped to 21, 22,
+    and 23 (closes: #793208)
+  * djvuextract(1): say that at least one chunk must be named, give its
+    exit status, add examples, and point to djvused save-page-with for
+    extracting whole pages (closes: #1108629)
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Tue, 08 Dec 2026 09:50:53 +0000
+
 djvulibre (3.5.30.1-2) unstable; urgency=medium
 
   * Track more upstream fixes
