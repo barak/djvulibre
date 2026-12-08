@@ -61,6 +61,30 @@ See the man page
 .BR djvumake (1)
 for related information.
 
+At least one
+.IB chkid = filename
+argument must be given.
+The program exits with status 64 when one of the requested chunks
+cannot be found.
+Program
+.B djvuextract
+does not extract whole pages.
+Use instead the
+.B save-page-with
+command of
+.BR djvused (1).
+
+.SH EXAMPLES
+.TP
+.B djvuextract -page=3 book.djvu Sjbz=mask.jb2 BG44=bg.iw4
+Saves the JB2 mask of page 3 into file
+.B mask.jb2
+and its background layer into the IW44 file
+.BR bg.iw4 .
+.TP
+.B djvused book.djvu -e 'select 3; save-page-with page3.djvu'
+Saves page 3 as a self-contained single page DjVu file.
+
 .SH CREDITS
 This program was written by L\('eon Bottou <leonb@users.sourceforge.net> and
 was then improved by Andrei Erofeev <andrew_erofeev@yahoo.com>, Bill Riemers
@@ -68,4 +92,5 @@ was then improved by Andrei Erofeev <andrew_erofeev@yahoo.com>, Bill Riemers
 
 .SH SEE ALSO
 .BR djvu (1),
-.BR djvumake (1)
+.BR djvumake (1),
+.BR djvused (1)
