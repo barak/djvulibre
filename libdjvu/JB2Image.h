@@ -590,25 +590,35 @@ JB2Image::get_blit(int blitno) const
 
 
 //**** Class JB2Codec
-// This class implements the base class for both the JB2 coder and decoder.
-// The JB2Codec's Contains all contextual information for encoding/decoding
-// a JB2Image.
+// This class implements both the JB2 coder and the JB2 decoder.
+// The JB2Codec contains all contextual information for encoding/decoding
+// a JB2Image.  Each coding routine performs both directions with a single
+// body, using the same api calls on the ZPCodec and on the numcoder so that
+// the encoder and the decoder cannot drift apart.  The #"encoding"# flag
+// selects the direction and guards the few statements that must happen
+// before coding (encoding) or after coding (decoding).
 
 class JB2Dict::JB2Codec
 {
 public:
-  class Decode;
-  class Encode;
   typedef unsigned int NumContext;
-  virtual ~JB2Codec();
-protected:
   // Constructors
-  JB2Codec(const bool xencoding=false);
+  JB2Codec(const bool xencoding);
+  ~JB2Codec();
   // Forbidden assignment
   JB2Codec(const JB2Codec &ref);
   JB2Codec& operator=(const JB2Codec &ref);
 
-  int CodeNum(int lo, int hi, NumContext *pctx,int v);
+  void init(const GP<ByteStream> &gbs);
+  void set_dict_callback(JB2DecoderCallback *cb, void *arg);
+  void code(const GP<JB2Dict> &gjim);
+  void code(JB2Dict *jim) { const GP<JB2Dict> gjim(jim); code(gjim); }
+  void code(const GP<JB2Image> &gjim);
+  void code(JB2Image *jim) { const GP<JB2Image> gjim(jim); code(gjim); }
+
+protected:
+  // Codes number #num# (encoding) or decodes it into #num# (decoding).
+  void CodeNum(int &num, int lo, int hi, NumContext &ctx);
   void reset_numcoder(void);
   inline void code_eventual_lossless_refinement(void);
   void init_library(JB2Dict &jim);
@@ -636,26 +646,35 @@ protected:
     unsigned char const * const xup0, unsigned char const * const xdn1,
     const int column );
 
-  virtual bool CodeBit(const bool bit, BitContext &ctx) = 0;
-  virtual void code_comment(GUTF8String &comment) = 0;
-  virtual void code_record_type(int &rectype) = 0;
-  virtual int code_match_index(int &index, JB2Dict &jim)=0;
-  virtual void code_inherited_shape_count(JB2Dict &jim)=0;
-  virtual void code_image_size(JB2Dict &jim);
-  virtual void code_image_size(JB2Image &jim);
-  virtual void code_absolute_location(JB2Blit *jblt,  int rows, int columns)=0;
-  virtual void code_absolute_mark_size(GBitmap &bm, int border=0) = 0;
-  virtual void code_relative_mark_size(GBitmap &bm, int cw, int ch, int border=0) = 0;
-  virtual void code_bitmap_directly(GBitmap &bm,const int dw, int dy,
-    unsigned char *up2, unsigned char *up1, unsigned char *up0 )=0;
-  virtual void code_bitmap_by_cross_coding (GBitmap &bm, GBitmap &cbm,
+  // Codes bit #bit# (encoding) or decodes it into #bit# (decoding).
+  void CodeBit(int &bit, BitContext &ctx);
+  void code_comment(GUTF8String &comment);
+  void code_record_type(int &rectype);
+  int code_match_index(int &index, JB2Dict &jim);
+  void code_inherited_shape_count(JB2Dict &jim);
+  void code_image_size(JB2Dict &jim);
+  void code_image_size(JB2Image &jim);
+  void code_absolute_location(JB2Blit *jblt,  int rows, int columns);
+  void code_absolute_mark_size(GBitmap &bm, int border=0);
+  void code_relative_mark_size(GBitmap &bm, int cw, int ch, int border=0);
+  void code_bitmap_directly(GBitmap &bm,const int dw, int dy,
+    unsigned char *up2, unsigned char *up1, unsigned char *up0 );
+  void code_bitmap_by_cross_coding (GBitmap &bm, GBitmap &cbm,
     const int xd2c, const int dw, int dy, int cy,
     unsigned char *up1, unsigned char *up0, unsigned char *xup1, 
-    unsigned char *xup0, unsigned char *xdn1 )=0;
+    unsigned char *xup0, unsigned char *xdn1 );
   // Code records
-  virtual int get_diff(const int x_diff,NumContext &rel_loc) = 0;
+  int get_diff(int x_diff,NumContext &rel_loc);
+  // Encoder only
+  void encode_libonly_shape(const GP<JB2Image> &gjim, int shapeno);
 
-private:
+protected:
+  // ZPCodec (direction determined at init time)
+  GP<ZPCodec> gzp;
+  // Dictionary callback (decoding only)
+  JB2DecoderCallback *cbfunc;
+  void *cbarg;
+  // Direction
   bool encoding;
 
 protected:
@@ -714,7 +733,10 @@ protected:
 inline void
 JB2Dict::JB2Codec::code_eventual_lossless_refinement(void)
 {
-  refinementp=CodeBit(refinementp, dist_refinement_flag);
+  int bit = 0;
+  CodeBit(bit, dist_refinement_flag);
+  if (! encoding)
+    refinementp = bit;
 }
 
 inline void

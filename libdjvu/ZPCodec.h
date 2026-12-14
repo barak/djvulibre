@@ -243,9 +243,6 @@ class ZPCodec : public GPEnabled {
 protected:
   ZPCodec (GP<ByteStream> gbs, const bool encoding, const bool djvucompat=false);
 public:
-  class Encode;
-  class Decode;
-
   /// Non-virtual destructor.
   ~ZPCodec();
   /** Constructs a ZP-Coder.  If argument #encoding# is zero, the ZP-Coder
