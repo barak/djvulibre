@@ -1667,6 +1667,18 @@ JB2Dict::LibRect::compute_bounding_box(const GBitmap &bm)
       if (p<pe)
         break;
     }
+  // A well formed shape is tight: its ink reaches close to each of the
+  // four edges.  An empty margin larger than this indicates a strange
+  // (potentially malicious) bitmap, e.g. a huge bitmap with a tiny amount
+  // of ink in a corner, or no ink at all.  Such bitmaps are meaningless
+  // in a dictionary and make the scanning above needlessly expensive when
+  // many of them are declared.  Rejecting the first one stops the attack.
+  // This mirrors the +-15 guard in code_bitmap_by_cross_coding.
+  const int maxscan = 15;
+  if (right < 0 || top < 0 ||
+      (w-1) - right > maxscan || (h-1) - top > maxscan ||
+      left > maxscan || bottom > maxscan)
+    G_THROW( ERR_MSG("JB2Image.bad_number") );
 }
 
 
