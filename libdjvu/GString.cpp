@@ -2410,7 +2410,10 @@ GStringRep::getUCS4(uint32_t &w, const int from) const
 uint32_t
 GStringRep::UTF8::getValidUCS4(const char *&source) const
 {
-  return GStringRep::UTF8toUCS4((const unsigned char *&)source,data+size);
+  const unsigned char *cursor = (const unsigned char *)(source);
+  const uint32_t value = UTF8toUCS4(cursor, data + size);
+  source = (const char *)(cursor);
+  return value;
 }
 
 int
