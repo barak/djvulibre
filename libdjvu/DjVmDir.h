@@ -191,6 +191,11 @@ public:
    int get_page_pos(int page_num) const;
       /** Check for duplicate names, and resolve them. */
    GPList<File> resolve_duplicates(const bool save_as_bundled);
+
+   /** Confines all file save names to single path components by
+       reducing each to its basename (cf. File::safe_component).
+       Intended before expanding a document into a directory. */
+   void confine_save_names(void);
       /** Returns a copy of the list of file records. */
    GPList<File> get_files_list(void) const;
       /** Returns the number of file records. */
@@ -273,6 +278,16 @@ public:
       file using its identifier. */
   const GUTF8String &get_load_name(void) const;
   void set_load_name(const GUTF8String &id);
+
+  /** Reduces a component id or name to a single safe path component.
+      Anything up to and including the last path separator ('/' or '\')
+      is discarded, and the degenerate components "", "." and ".."
+      are rejected.  Component ids and names are portable data that may
+      be interpreted as paths on a different platform than the one that
+      produced them, so both separators are always treated as separators.
+      Use this wherever a component id or name is about to be turned
+      into a file URL. */
+  static GUTF8String safe_component(const GUTF8String &raw);
 
   /** File title.  The file title is assigned by the user and may be used as
       a shortcut for viewing a particular page.  Names like #"chapter1"# or

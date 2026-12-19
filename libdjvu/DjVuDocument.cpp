@@ -740,7 +740,7 @@ DjVuDocument::page_to_url(int page_num) const
 	       GP<DjVmDir::File> file=djvm_dir->page_to_file(page_num);
 	       if (!file)
                  G_THROW( ERR_MSG("DjVuDocument.big_num") );
-	       url=GURL::UTF8(file->get_load_name(),init_url.base());
+	       url=GURL::UTF8(DjVmDir::File::safe_component(file->get_load_name()),init_url.base());
 	    }
 	    break;
 	 }
@@ -829,7 +829,7 @@ DjVuDocument::id_to_url(const GUTF8String & id) const
 	      if (!file)
                 file=djvm_dir->title_to_file(id);
 	       if (file)
-	         return GURL::UTF8(file->get_load_name(),init_url.base());
+	         return GURL::UTF8(DjVmDir::File::safe_component(file->get_load_name()),init_url.base());
 	    }
 	    break;
 	 case OLD_BUNDLED:
@@ -843,7 +843,7 @@ DjVuDocument::id_to_url(const GUTF8String & id) const
 	 case OLD_INDEXED:
 	 case SINGLE_PAGE:
 	    {
-	       GURL url = GURL::UTF8(id,init_url.base());
+	       GURL url = GURL::UTF8(DjVmDir::File::safe_component(id),init_url.base());
 	       if (url.fname() == "-")
 	          G_THROW("Illegal include chunk (corrupted file?)");
 	       return url;
