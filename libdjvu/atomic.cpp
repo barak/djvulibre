@@ -56,7 +56,7 @@ static pthread_mutex_t ptm = PTHREAD_MUTEX_INITIALIZER;
 # define MUTEX_ENTER  pthread_mutex_lock(&ptm)
 # define MUTEX_LEAVE  pthread_mutex_unlock(&ptm)
 
-# elif defined(__cplusplus) && defined(_GTHREADS_H_)
+# elif defined(__cplusplus) && (defined(GTHREADS_H) || defined(_GTHREADS_H_))
 
 static GMonitor m;
 # define MUTEX_ENTER  m.enter()

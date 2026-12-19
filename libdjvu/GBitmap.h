@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GBITMAP_H_
-#define _GBITMAP_H_
+#ifndef GBITMAP_H
+#define GBITMAP_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

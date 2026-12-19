@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GIFFMANAGER_H
-#define _GIFFMANAGER_H
+#ifndef GIFFMANAGER_H
+#define GIFFMANAGER_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

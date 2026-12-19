@@ -1675,11 +1675,11 @@ union ddjvu_message_s {
    after the libdjvu header files <"DjVuImage.h"> and
    <"DjVuDocument.h">. */
 
-#  ifdef _DJVUIMAGE_H
+#  if defined(DJVUIMAGE_H) || defined(_DJVUIMAGE_H)
 DDJVUAPI GP<DjVuImage>
 ddjvu_get_DjVuImage(ddjvu_page_t *page);
 #  endif
-#  ifdef _DJVUDOCUMENT_H
+#  if defined(DJVUDOCUMENT_H) || defined(_DJVUDOCUMENT_H)
 DDJVUAPI GP<DjVuDocument>
 ddjvu_get_DjVuDocument(ddjvu_document_t *document);
 #  endif
@@ -1690,7 +1690,7 @@ ddjvu_get_DjVuDocument(ddjvu_document_t *document);
    <"ddjvuapi.h"> is included after the libdjvu header files
    <"ByteStream.h"> */
 
-#  ifdef _BYTESTREAM_H
+#  if defined(BYTESTREAM_H) || defined(_BYTESTREAM_H)
 DDJVUAPI miniexp_t
 ddjvu_get_anno_from_ByteStream(GP<ByteStream> annobs);
 #  endif

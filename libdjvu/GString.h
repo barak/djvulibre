@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GSTRING_H_
-#define _GSTRING_H_
+#ifndef GSTRING_H
+#define GSTRING_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

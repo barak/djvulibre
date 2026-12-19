@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _MMX_H_
-#define _MMX_H_
+#ifndef MMX_H
+#define MMX_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

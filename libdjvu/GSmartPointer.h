@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GSMARTPOINTER_H_
-#define _GSMARTPOINTER_H_
+#ifndef GSMARTPOINTER_H
+#define GSMARTPOINTER_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

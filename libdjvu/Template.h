@@ -59,8 +59,8 @@
 //T// Comments prefixed with '//T//' explain the template
 //T// features and should be removed.
 
-#ifndef _TEMPLATE_H_
-#define _TEMPLATE_H_
+#ifndef TEMPLATE_H
+#define TEMPLATE_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

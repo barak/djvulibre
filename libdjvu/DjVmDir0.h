@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _DJVMDIR0_H
-#define _DJVMDIR0_H
+#ifndef DJVMDIR0_H
+#define DJVMDIR0_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

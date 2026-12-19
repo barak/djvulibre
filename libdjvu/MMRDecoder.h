@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _MMRDECODER_H_
-#define _MMRDECODER_H_
+#ifndef MMRDECODER_H
+#define MMRDECODER_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

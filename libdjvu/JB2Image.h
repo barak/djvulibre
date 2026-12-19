@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _JB2IMAGE_H
-#define _JB2IMAGE_H
+#ifndef JB2IMAGE_H
+#define JB2IMAGE_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

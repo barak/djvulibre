@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _ZPCODEC_H
-#define _ZPCODEC_H
+#ifndef ZPCODEC_H
+#define ZPCODEC_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

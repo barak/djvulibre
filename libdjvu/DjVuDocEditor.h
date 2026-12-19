@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _DJVUDOCEDITOR_H
-#define _DJVUDOCEDITOR_H
+#ifndef DJVUDOCEDITOR_H
+#define DJVUDOCEDITOR_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

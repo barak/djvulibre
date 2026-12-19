@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GTHREADS_H_
-#define _GTHREADS_H_
+#ifndef GTHREADS_H
+#define GTHREADS_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -473,5 +473,5 @@ public:
 using namespace DJVU;
 # endif
 #endif
-#endif //_GTHREADS_H_
+#endif //GTHREADS_H
 

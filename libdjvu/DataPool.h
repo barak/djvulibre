@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _DATAPOOL_H
-#define _DATAPOOL_H
+#ifndef DATAPOOL_H
+#define DATAPOOL_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

@@ -54,8 +54,8 @@
 //C- +------------------------------------------------------------------
 
 
-#ifndef __DJVU_MESSAGE_H__
-#define __DJVU_MESSAGE_H__
+#ifndef DJVU_MESSAGE_H
+#define DJVU_MESSAGE_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -130,5 +130,5 @@ public:
 using namespace DJVU;
 # endif
 #endif
-#endif /* __DJVU_MESSAGE_H__ */
+#endif /* DJVU_MESSAGE_H */
 

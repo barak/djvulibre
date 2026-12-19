@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _IFFBYTESTREAM_H_
-#define _IFFBYTESTREAM_H_
+#ifndef IFFBYTESTREAM_H
+#define IFFBYTESTREAM_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _LT_XMLPARSER__
-#define _LT_XMLPARSER__
+#ifndef LT_XMLPARSER_H
+#define LT_XMLPARSER_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -117,6 +117,6 @@ public:
 using namespace DJVU;
 # endif
 #endif
-#endif /* _LT_XMLPARSER__ */
+#endif /* LT_XMLPARSER_H */
 
 

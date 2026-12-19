@@ -54,8 +54,8 @@
 //C- +------------------------------------------------------------------
 
 
-#ifndef _COMMON_H
-#define _COMMON_H
+#ifndef COMMON_H
+#define COMMON_H
 
 #include <locale.h>
 #include <stddef.h>
