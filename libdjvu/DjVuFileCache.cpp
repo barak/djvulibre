@@ -88,7 +88,7 @@ DjVuFileCache::Item::qsort_func(const void *el1, const void *el2)
 }
 
 void
-DjVuFileCache::set_max_size(int xmax_size)
+DjVuFileCache::set_max_size(long xmax_size)
 {
    DEBUG_MSG("DjVuFileCache::set_max_size(): resizing to " << xmax_size << "\n");
    DEBUG_MAKE_INDENT(3);
@@ -145,7 +145,7 @@ DjVuFileCache::add_file(const GP<DjVuFile> & file)
 }
 
 void
-DjVuFileCache::clear_to_size(int size)
+DjVuFileCache::clear_to_size(long size)
 {
    DEBUG_MSG("DjVuFileCache::clear_to_size(): dropping cache size to " << size << "\n");
    DEBUG_MAKE_INDENT(3);
@@ -205,12 +205,12 @@ DjVuFileCache::clear_to_size(int size)
    DEBUG_MSG("done: current cache size=" << cur_size << "\n");
 }
 
-int
+long
 DjVuFileCache::calculate_size(void)
 {
    GCriticalSectionLock lock(&class_lock);
    
-   int size=0;
+   long size=0;
    for(GPosition pos=list;pos;++pos)
       size+=list[pos]->get_size();
    return size;

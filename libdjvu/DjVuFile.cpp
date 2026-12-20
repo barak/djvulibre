@@ -155,7 +155,7 @@ private:
 
 DjVuFile::DjVuFile()
 : file_size(0), recover_errors(ABORT), verbose_eof(false), chunks_number(-1),
-initialized(false)
+  initialized(false), decode_thread(0)
 {
 }
 

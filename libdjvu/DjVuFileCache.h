@@ -108,15 +108,15 @@ namespace DJVU {
 class DjVuFileCache : public GPEnabled
 {
 protected:
-   DjVuFileCache(const int) {}
+   DjVuFileCache(const long) {}
 public:
-   static GP<DjVuFileCache> create(const int);
+   static GP<DjVuFileCache> create(const long);
    virtual ~DjVuFileCache(void);
    void del_file(const DjVuFile *) {}
    void add_file(const GP<DjVuFile> &) {}
    void clear(void) {}
-   void set_max_size(int) {}
-   int get_max_size(void) const {return 0;}
+   void set_max_size(long) {}
+   long get_max_size(void) const {return 0;}
    void enable(bool en) {}
    bool is_enabled(void) const {return false;}
 } ;
@@ -124,11 +124,11 @@ public:
 class DjVuFileCache : public GPEnabled
 {
 protected:
-   DjVuFileCache(const int max_size=5*2*1024*1024);
+   DjVuFileCache(const long max_size=5*2*1024*1024);
 public:
       /** Constructs the #DjVuFileCache#
 	  @param max_size Maximum allowed size of the cache in bytes. */
-   static GP<DjVuFileCache> create(const int max_size=5*2*1024*1024);
+   static GP<DjVuFileCache> create(const long max_size=5*2*1024*1024);
 
    virtual ~DjVuFileCache(void);
 
@@ -144,10 +144,10 @@ public:
       /** Sets new maximum size. If the total size of all items in the cache
 	  is greater than #max_size#, the cache will be deleting the oldest
 	  items until the size is OK. */
-   void		set_max_size(int max_size);
+   void		set_max_size(long max_size);
 
       /** Returns the maximum allowed size of the cache. */
-   int		get_max_size(void) const;
+   long		get_max_size(void) const;
 
       /** Enables or disables the cache. See \Ref{is_enabled}() for details
 	  @param en - If {\em en} is TRUE, the cache will be enabled.
@@ -201,11 +201,11 @@ protected:
 private:
    GPList<Item>	list;
    bool		enabled;
-   int		max_size;
-   int		cur_size;
+   long		max_size;
+   long		cur_size;
 
-   int		calculate_size(void);
-   void		clear_to_size(int size);
+   long		calculate_size(void);
+   void		clear_to_size(long size);
 };
 
 
@@ -247,7 +247,7 @@ DjVuFileCache::Item::refresh(void)
 }
 
 inline
-DjVuFileCache::DjVuFileCache(const int xmax_size) :
+DjVuFileCache::DjVuFileCache(const long xmax_size) :
       enabled(true), max_size(xmax_size), cur_size(0) {}
 
 inline void
@@ -262,7 +262,7 @@ DjVuFileCache::is_enabled(void) const
    return enabled;
 }
 
-inline int
+inline long
 DjVuFileCache::get_max_size(void) const
 {
    return max_size;
@@ -271,7 +271,7 @@ DjVuFileCache::get_max_size(void) const
 #endif
 
 inline GP<DjVuFileCache>
-DjVuFileCache::create(const int max_size)
+DjVuFileCache::create(const long max_size)
 {
   return new DjVuFileCache(max_size);
 }

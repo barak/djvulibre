@@ -1722,7 +1722,7 @@ DjVuDocument::get_djvm_doc()
        add_file_to_djvm(file, true, *doc, map_add,
                         needs_compression_flag,can_compress_flag);
      } 
-   else
+   else if (doc_type!=UNKNOWN_TYPE)
      {
        DEBUG_MSG("Converting: the document is in an old format.\n");
        GMap<GURL, void *> map_add;
@@ -1762,6 +1762,10 @@ DjVuDocument::get_djvm_doc()
                G_ENDCATCH;
              }
          }
+     }
+   else
+     {
+       G_THROW("Unrecognized document type (corrupted file)");
      }
    return doc;
 }
