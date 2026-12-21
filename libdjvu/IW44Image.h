@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef IW44IMAGE_H_
-#define IW44IMAGE_H_
+#ifndef IW44IMAGE_H
+#define IW44IMAGE_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

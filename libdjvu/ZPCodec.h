@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _ZPCODEC_H
-#define _ZPCODEC_H
+#ifndef ZPCODEC_H
+#define ZPCODEC_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -243,9 +243,6 @@ class ZPCodec : public GPEnabled {
 protected:
   ZPCodec (GP<ByteStream> gbs, const bool encoding, const bool djvucompat=false);
 public:
-  class Encode;
-  class Decode;
-
   /// Non-virtual destructor.
   ~ZPCodec();
   /** Constructs a ZP-Coder.  If argument #encoding# is zero, the ZP-Coder

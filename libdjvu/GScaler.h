@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GSCALER_H_
-#define _GSCALER_H_
+#ifndef GSCALER_H
+#define GSCALER_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

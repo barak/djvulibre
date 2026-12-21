@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _LT_XMLTAGS__
-#define _LT_XMLTAGS__
+#ifndef LT_XMLTAGS_H
+#define LT_XMLTAGS_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -236,6 +236,6 @@ lt_XMLTags::operator [] (const GPosition &pos) const
 using namespace DJVU;
 # endif
 #endif
-#endif /* _LT_XMLTAGS__ */
+#endif /* LT_XMLTAGS_H */
 
 

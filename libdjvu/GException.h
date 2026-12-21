@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GEXCEPTION_H_
-#define _GEXCEPTION_H_
+#ifndef GEXCEPTION_H
+#define GEXCEPTION_H
 #ifdef HAVE_CONFIG_H
 # include "config.h"
 #endif

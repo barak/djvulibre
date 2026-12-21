@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GPIXMAP_H_
-#define _GPIXMAP_H_
+#ifndef GPIXMAP_H
+#define GPIXMAP_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

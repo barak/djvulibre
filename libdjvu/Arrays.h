@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _ARRAYS_H_
-#define _ARRAYS_H_
+#ifndef ARRAYS_H
+#define ARRAYS_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

@@ -740,7 +740,7 @@ DjVuDocument::page_to_url(int page_num) const
 	       GP<DjVmDir::File> file=djvm_dir->page_to_file(page_num);
 	       if (!file)
                  G_THROW( ERR_MSG("DjVuDocument.big_num") );
-	       url=GURL::UTF8(file->get_load_name(),init_url.base());
+	       url=GURL::UTF8(DjVmDir::File::safe_component(file->get_load_name()),init_url.base());
 	    }
 	    break;
 	 }
@@ -829,7 +829,7 @@ DjVuDocument::id_to_url(const GUTF8String & id) const
 	      if (!file)
                 file=djvm_dir->title_to_file(id);
 	       if (file)
-	         return GURL::UTF8(file->get_load_name(),init_url.base());
+	         return GURL::UTF8(DjVmDir::File::safe_component(file->get_load_name()),init_url.base());
 	    }
 	    break;
 	 case OLD_BUNDLED:
@@ -843,7 +843,7 @@ DjVuDocument::id_to_url(const GUTF8String & id) const
 	 case OLD_INDEXED:
 	 case SINGLE_PAGE:
 	    {
-	       GURL url = GURL::UTF8(id,init_url.base());
+	       GURL url = GURL::UTF8(DjVmDir::File::safe_component(id),init_url.base());
 	       if (url.fname() == "-")
 	          G_THROW("Illegal include chunk (corrupted file?)");
 	       return url;
@@ -1722,7 +1722,7 @@ DjVuDocument::get_djvm_doc()
        add_file_to_djvm(file, true, *doc, map_add,
                         needs_compression_flag,can_compress_flag);
      } 
-   else
+   else if (doc_type!=UNKNOWN_TYPE)
      {
        DEBUG_MSG("Converting: the document is in an old format.\n");
        GMap<GURL, void *> map_add;
@@ -1762,6 +1762,10 @@ DjVuDocument::get_djvm_doc()
                G_ENDCATCH;
              }
          }
+     }
+   else
+     {
+       G_THROW("Unrecognized document type (corrupted file)");
      }
    return doc;
 }

@@ -522,7 +522,7 @@ DjVmDoc::read(const GURL &url)
       
 	 DEBUG_MSG("reading contents of file '" << f->get_load_name() << "'\n");
 
-         const GURL::UTF8 url(f->get_load_name(),dirbase);
+         const GURL::UTF8 url(DjVmDir::File::safe_component(f->get_load_name()),dirbase);
 	 data[f->get_load_name()]=DataPool::create(url);
       }
    }
@@ -591,7 +591,7 @@ GUTF8String
 DjVmDoc::save_file(const GURL &codebase, const DjVmDir::File &file,
   GMap<GUTF8String,GUTF8String> &incl, const GP<DataPool> &pool) const
 {
-  const GUTF8String save_name(file.get_save_name());
+  const GUTF8String save_name(DjVmDir::File::safe_component(file.get_save_name()));
   const GURL::UTF8 new_url(save_name,codebase);
   DEBUG_MSG("storing file '"<<new_url<<"'\n");
   DataPool::load_file(new_url);
@@ -630,6 +630,13 @@ DjVmDoc::expand(const GURL &codebase, const GUTF8String &idx_name)
 {
    DEBUG_MSG("DjVmDoc::expand(): Expanding into '" << codebase << "'\n");
    DEBUG_MAKE_INDENT(3);
+
+   // Confine save names to the output directory: the names are
+   // attacker-controlled in a crafted document and are used to
+   // create files on disk (and are written back into the index).
+   // Done before resolving duplicates so that uniqueness is
+   // computed on the names that will actually be used.
+   dir->confine_save_names();
 
    // Resolve any name conflicts
    // Find the list of all files.

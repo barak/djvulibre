@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _JB2TUNE_H
-#define _JB2TUNE_H
+#ifndef JB2TUNE_H
+#define JB2TUNE_H
 #ifdef HAVE_CONFIG_H
 # include "config.h"
 #endif

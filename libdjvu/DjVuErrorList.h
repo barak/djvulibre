@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _DJVUERRORLIST_H
-#define _DJVUERRORLIST_H
+#ifndef DJVUERRORLIST_H
+#define DJVUERRORLIST_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

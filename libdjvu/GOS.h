@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GOS_H_
-#define _GOS_H_
+#ifndef GOS_H
+#define GOS_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

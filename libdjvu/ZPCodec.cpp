@@ -635,51 +635,6 @@ static ZPCodec::Table default_ztable[256] =
 // CONSTRUCTOR/DESTRUCTOR
 ////////////////////////////////////////////////////////////////
 
-class ZPCodec::Encode : public ZPCodec
-{
-public:
-  Encode(GP<ByteStream> gbs, const bool djvucompat);
-  virtual ~Encode();
-private:
-  void init(void); 
-};
-
-ZPCodec::Encode::Encode(GP<ByteStream> gbs, const bool djvucompat)
-: ZPCodec(gbs,true,djvucompat)
-{
-  init();
-  // Codebit counter
-#ifdef ZPCODEC_BITCOUNT
-  bitcount = 0;
-#endif
-}
-
-ZPCodec::Encode::~Encode()
-{
-  eflush();
-}
- 
-class ZPCodec::Decode : public ZPCodec
-{
-public:
-  Decode(GP<ByteStream> gbs, const bool djvucompat);
-  virtual ~Decode();
-private:
-  void init(void); 
-};
-
-ZPCodec::Decode::Decode(GP<ByteStream> gbs, const bool djvucompat)
-: ZPCodec(gbs,false,djvucompat)
-{
-  init();
-  // Codebit counter
-#ifdef ZPCODEC_BITCOUNT
-  bitcount = 0;
-#endif
-}
- 
-ZPCodec::Decode::~Decode() {}
-
 ZPCodec::ZPCodec(GP<ByteStream> xgbs, const bool xencoding, const bool djvucompat)
 : gbs(xgbs), bs(xgbs), encoding(xencoding), fence(0), subend(0), buffer(0), nrun(0)
 {
@@ -707,22 +662,27 @@ ZPCodec::ZPCodec(GP<ByteStream> xgbs, const bool xencoding, const bool djvucompa
             }
         }
     }
+  // Initialize coder status
+  if (encoding)
+    einit();
+  else
+    dinit();
+  // Codebit counter
+#ifdef ZPCODEC_BITCOUNT
+  bitcount = 0;
+#endif
 }
 
-ZPCodec::~ZPCodec() {}
+ZPCodec::~ZPCodec()
+{
+  if (encoding)
+    eflush();
+}
 
 GP<ZPCodec>
 ZPCodec::create(GP<ByteStream> gbs, const bool encoding, const bool djvucompat)
 {
-  GP<ZPCodec> retval;
-  if(encoding)
-  {
-    retval=new ZPCodec::Encode(gbs,djvucompat);
-  }else
-  {
-    retval=new ZPCodec::Decode(gbs,djvucompat);
-  }
-  return retval;
+  return new ZPCodec(gbs, encoding, djvucompat);
 }
 
 ////////////////////////////////////////////////////////////////
@@ -732,7 +692,7 @@ ZPCodec::create(GP<ByteStream> gbs, const bool encoding, const bool djvucompat)
 
 
 void 
-ZPCodec::Decode::init(void)
+ZPCodec::dinit(void)
 {
   assert(sizeof(unsigned int)==4);
   assert(sizeof(unsigned short)==2);
@@ -971,7 +931,7 @@ ZPCodec::decode_sub_nolearn(int mps, unsigned int z)
 
 
 void 
-ZPCodec::Encode::init(void)
+ZPCodec::einit(void)
 {
   assert(sizeof(unsigned int)==4);
   assert(sizeof(unsigned short)==2);

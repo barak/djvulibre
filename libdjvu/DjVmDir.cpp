@@ -136,15 +136,28 @@ DjVmDir::File::get_save_name(void) const
   return *(name.length()?&name:&id);
 }
 
+GUTF8String
+DjVmDir::File::safe_component(const GUTF8String &raw)
+{
+  // Find the start of the last path component.  Both separators are
+  // always treated as separators: ids and names are portable data and
+  // a backslash that is inert on the producing platform may be a
+  // separator on the consuming platform.
+  const char *s = raw;
+  const char *last = s;
+  for (const char *p = s; *p; ++p)
+    if (*p == '/' || *p == '\\')
+      last = p + 1;
+  GUTF8String base(last);
+  if (base.length() == 0 || base == "." || base == "..")
+    G_THROW( ERR_MSG("DjVmDir.bad_file") "\t" + raw );
+  return base;
+}
+
 void
 DjVmDir::File::set_load_name(const GUTF8String &xid)
 {
-  GURL url=GURL::UTF8(xid);
-  if(!url.is_valid())
-  {
-    url=GURL::Filename::UTF8(xid);
-  }
-  id=url.fname();
+  id=safe_component(xid);
 }
 
 void
@@ -784,6 +797,17 @@ DjVmDir::set_file_title(const GUTF8String &id, const GUTF8String &title)
       G_THROW( ERR_MSG("DjVmDir.no_info") "\t" + GUTF8String(id));
    GP<File> file=id2file[pos];
    file->title=title;
+}
+
+void
+DjVmDir::confine_save_names(void)
+{
+  GCriticalSectionLock lock((GCriticalSection *) &class_lock);
+  for(GPosition pos=files_list;pos;++pos)
+  {
+    GP<File> file=files_list[pos];
+    file->set_save_name(File::safe_component(file->get_save_name()));
+  }
 }
 
 GPList<DjVmDir::File>

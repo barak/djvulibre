@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GMAPAREAS_H
-#define _GMAPAREAS_H
+#ifndef GMAPAREAS_H
+#define GMAPAREAS_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _DJVUPORT_H
-#define _DJVUPORT_H
+#ifndef DJVUPORT_H
+#define DJVUPORT_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

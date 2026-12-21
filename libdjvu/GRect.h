@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GRECT_H_
-#define _GRECT_H_
+#ifndef GRECT_H
+#define GRECT_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif

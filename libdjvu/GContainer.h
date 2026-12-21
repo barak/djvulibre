@@ -53,8 +53,8 @@
 //C- | MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
 //C- +------------------------------------------------------------------
 
-#ifndef _GCONTAINER_H_
-#define _GCONTAINER_H_
+#ifndef GCONTAINER_H
+#define GCONTAINER_H
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
