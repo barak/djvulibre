@@ -1,3 +1,18 @@
+djvulibre (3.5.30.1-4) unstable; urgency=medium
+
+  * Track more upstream fixes:
+    - reduce component file names and ids in indirect documents to
+      basenames before reading them, which addresses
+      CVE-2026-149829 (closes: #1157066)
+    - reject JB2 dictionary shapes with large empty margins
+  * Previously applied fixes, verified with the reporters' test files:
+    - INCL nesting depth limit (3.5.30.1-1) stops the stack overflow
+      on an INCL cycle between two files (closes: #1156854)
+    - upstream MMRDecoder run buffer margin (3.5.29-1) completes the
+      fix for CVE-2025-53367 (closes: #1156855)
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Mon, 21 Dec 2026 21:05:21 +0000
+
 djvulibre (3.5.30.1-3) unstable; urgency=medium
 
   * Track more upstream fixes which address
